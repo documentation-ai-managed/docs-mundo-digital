@@ -1,0 +1,154 @@
+---
+title: Getting Started with Mundo Digital
+description: Set up your account and create your first documentation space in just a few minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+
+Before starting, ensure you have:
+- A modern web browser (Chrome, Firefox, or Safari)
+- An email address for account verification
+- Optional: Mundo Digital CLI for advanced file uploads
+
+</Callout>
+
+## Create Your Account
+
+Sign up for Mundo Digital in under a minute. Visit [https://app.mundodigital.com](https://app.mundodigital.com) and follow these steps.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="monitor">
+    Navigate to the sign-up page at `https://app.mundodigital.com/signup`.
+  </Step>
+  <Step title="Enter Your Details" icon="user">
+    Provide your email, create a strong password, and complete the CAPTCHA.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification link and click it to activate your account.
+
+    <Callout kind="tip">
+      Verification emails arrive within 60 seconds.
+    </Callout>
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the dashboard and sign in with your credentials.
+  </Step>
+</Steps>
+
+## Create Your First Documentation Space
+
+Once logged in, create a space to organize your project docs.
+
+<Steps>
+  <Step title="Click New Space" icon="plus">
+    From the dashboard, select **New Documentation Space**.
+  </Step>
+  <Step title="Name Your Space" icon="edit-3">
+    Enter a name like `My Project Docs` and add a description: "Central hub for project documentation."
+  </Step>
+  <Step title="Set Permissions" icon="shield">
+    Choose **Private** for personal use or **Public** for team sharing.
+  </Step>
+  <Step title="Create Space" icon="check-circle">
+    Click **Create**. Your space ID appears (e.g., `spc_abc123def456`).
+  </Step>
+</Steps>
+
+## Upload Initial Project Files
+
+Add your first files using the browser or CLI.
+
+<Tabs>
+  <Tab title="Browser Drag & Drop" icon="mouse-pointer">
+    In your space, drag files like `README.md` and `api-spec.yaml` directly into the upload zone.
+
+    Files upload automatically with progress indicators.
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+    Install the CLI first:
+
+````bash
+npm install -g @mundodigital/cli
+````
+
+    Then upload:
+
+````bash
+mundo upload --space spc_abc123def456 README.md api-spec.yaml
+````
+  </Tab>
+  <Tab title="API" icon="zap">
+    Use the API for automation:
+
+<CodeGroup tabs="cURL,JavaScript">
+```bash
+curl -X POST https://api.example.com/v1/spaces/spc_abc123def456/files \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -F "file=@README.md"
+```
+```javascript
+const formData = new FormData();
+formData.append('file', fs.createReadStream('README.md'));
+
+fetch('https://api.example.com/v1/spaces/spc_abc123def456/files', {
+  method: 'POST',
+  headers: { Authorization: 'Bearer YOUR_API_KEY' },
+  body: formData
+});
+```
+</CodeGroup>
+  </Tab>
+</Tabs>
+
+## Basic Navigation Tour
+
+```mermaid
+graph TD
+    A[Dashboard] --> B[Spaces List]
+    B --> C[Your Space]
+    C --> D[Documents]
+    C --> E[Settings]
+    D --> F[Editor]
+    D --> G[Preview]
+```
+
+Key areas:
+- **Spaces List**: View all your documentation spaces.
+- **Documents**: Manage files with drag-and-drop reordering.
+- **Editor**: Markdown editor with live preview.
+
+## Organize Your Documents
+
+Structure your docs for easy access.
+
+<Steps>
+  <Step title="Create Folders" icon="folder">
+    Right-click in the Documents panel and select **New Folder** (e.g., `guides/`, `api/`).
+  </Step>
+  <Step title="Reorder Files" icon="move">
+    Drag files into folders and rearrange with simple drag gestures.
+  </Step>
+  <Step title="Add Navigation" icon="menu">
+    Edit `nav.md` to define your sidebar menu structure.
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your spaces with API keys and webhooks.
+  </Card>
+  <Card title="Advanced Editing" icon="edit-3" href="/guides">
+    Master Markdown, components, and custom themes.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="/configuration">
+    Invite members and set granular permissions.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Congratulations! You've set up Mundo Digital. Explore your space and build your docs.
+</Callout>

@@ -1,0 +1,115 @@
+---
+title: Welcome to Mundo Digital
+description: Discover Mundo Digital, your comprehensive platform for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+Mundo Digital provides a centralized hub for your project documentation. You create, collaborate, and maintain living docs without scattered files or version conflicts. Teams use it to streamline knowledge sharing across projects.
+
+## Key Features
+
+Discover the core capabilities that make Mundo Digital essential for documentation workflows.
+
+<Columns cols={3}>
+  <Card title="Real-time Collaboration" icon="users" href="#collaboration">
+    Edit documents simultaneously with teammates. See changes live and reduce merge conflicts.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#history">
+    Track every change with full revision history. Roll back or compare versions instantly.
+  </Card>
+  <Card title="Advanced Search" icon="search" href="#search">
+    Find content across projects using full-text search, tags, and filters.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect with GitHub, Slack, and Jira for seamless workflows.
+  </Card>
+  <Card title="Custom Templates" icon="file-text" href="#templates">
+    Build reusable templates for consistent documentation standards.
+  </Card>
+</Columns>
+
+## Benefits for Teams and Projects
+
+Mundo Digital boosts productivity by centralizing docs. Teams access up-to-date information, reducing onboarding time by `>50%`. Projects stay aligned with searchable, versioned knowledge bases. Scale effortlessly as your documentation grows.
+
+<Callout kind="tip">
+  Start small: Import one project to experience the workflow benefits immediately.
+</Callout>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create your free account at `https://dashboard.example.com/signup`.
+  </Step>
+  <Step title="Create a Project" icon="plus">
+    Name your project and add a description.
+  </Step>
+  <Step title="Add Your First Doc" icon="file-plus">
+    Upload Markdown files or create new pages directly.
+  </Step>
+  <Step title="Invite Team" icon="mail">
+    Share access with collaborators via email invites.
+  </Step>
+</Steps>
+
+For API-driven setup, use this example to create a project programmatically:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/projects', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${YOUR_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      name: 'My Project',
+      description: 'Documentation hub'
+    })
+  });
+  const project = await response.json();
+  console.log(project.id);
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': f'Bearer {YOUR_API_KEY}',
+      'Content-Type': 'application/json'
+  }
+  data = {
+      'name': 'My Project',
+      'description': 'Documentation hub'
+  }
+  response = requests.post('https://api.example.com/v1/projects', json=data, headers=headers)
+  project = response.json()
+  print(project['id'])
+  ```
+</CodeGroup>
+
+## Quick Navigation
+
+Jump to essential sections:
+
+<Columns cols={3}>
+  <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+    Complete setup in 5 minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your API access.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize your workspace.
+  </Card>
+</Columns>
+
+<Expandable title="Need Help?" default-open="false">
+  Explore the [full documentation](/introduction) or contact support at `support@example.com`.
+</Expandable>

@@ -1,0 +1,151 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Mundo Digital.
+---
+
+## Recent Updates
+
+Stay informed about the latest releases in Mundo Digital. You receive new features, performance improvements, and bug fixes regularly. Review the details below to understand changes and plan your upgrades.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration on documentation pages, allowing multiple users to edit simultaneously.
+- Introduced custom branding options, including support for your brand color `#3B82F6`.
+
+## Improvements
+
+- Enhanced search functionality with fuzzy matching for better result accuracy.
+- Optimized page load times by `{20%}` through improved asset caching.
+
+## Bug Fixes
+
+- Fixed issue where embedded images failed to load in private projects.
+- Resolved export errors when documents contained complex tables.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched version history with diff viewer to compare changes over time.
+- Added webhook support for integrating with external tools like Slack or GitHub.
+
+## Bug Fixes
+
+- Corrected authentication token refresh logic that caused intermittent logouts.
+- Patched vulnerability in file upload handling (security improvement).
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Updated API endpoints from `/v1/` to `/v2/` paths. Migrate your integrations accordingly.
+- Removed legacy Markdown parser in favor of a unified MDX engine.
+
+## New Features
+
+- Core documentation workspace with project organization and permissions.
+- Integrated API for programmatic document management.
+
+## Initial Setup
+
+- Basic authentication with API keys.
+- Dashboard for managing projects.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade Mundo Digital to the latest version. You ensure minimal downtime by backing up your data first.
+
+<Callout kind="alert">
+Before upgrading, review breaking changes in v1.0.0 and later. Test in a staging environment.
+</Callout>
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export all projects to avoid data loss.
+
+    ```bash
+    mundo-digital export --project-id YOUR_PROJECT_ID --output backup.zip
+    ```
+  </Step>
+
+  <Step title="Update Client SDK" icon="download">
+    Choose your preferred package manager.
+
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install @mundo-digital/sdk@latest
+    ````
+    ````bash
+    yarn add @mundo-digital/sdk@latest
+    ````
+    </CodeGroup>
+  </Step>
+
+  <Step title="Migrate API Calls" icon="settings">
+    Update endpoints to the new `{`/v2/`}` prefix.
+
+    <CodeGroup tabs="JavaScript,Python">
+    ````javascript
+    // Old
+    const response = await fetch('https://api.example.com/v1/docs');
+
+    // New
+    const response = await fetch('https://api.example.com/v2/docs', {
+      headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+    });
+    ````
+    ````python
+    import requests
+
+    # Old
+    response = requests.get('https://api.example.com/v1/docs')
+
+    # New
+    response = requests.get('https://api.example.com/v2/docs', headers={
+        'Authorization': f'Bearer {YOUR_API_KEY}'
+    })
+    ````
+    </CodeGroup>
+  </Step>
+
+  <Step title="Verify and Restart" icon="check-circle">
+    Run tests and restart your application.
+
+    ```bash
+    mundo-digital verify --api-key YOUR_API_KEY
+    npm start
+    ```
+  </Step>
+</Steps>
+
+## Quick Resources
+
+<Columns cols={2}>
+  <Card title="Migration Guide" icon="book-open" href="#upgrade-instructions">
+    Detailed steps for v1.0.0 to v1.2.0.
+  </Card>
+
+  <Card title="API Reference" icon="code" href="/authentication">
+    Updated endpoints and authentication.
+  </Card>
+
+  <Card title="Community Forum" icon="users" href="https://forum.example.com" target="_blank">
+    Discuss changes and get support.
+  </Card>
+
+  <Card title="Status Page" icon="activity" href="https://status.example.com" target="_blank">
+    Check service health before upgrading.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+Subscribe to our RSS feed at `https://docs.example.com/changelog.xml` for instant update notifications.
+</Callout>
